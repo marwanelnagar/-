@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى ملكة قلبي - عائلة هاني النجار</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #050505;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .royal-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #1a0b0d 0%, #050505 100%);
+            z-index: -1;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(to right, #d4af37, #f7ef8a, #d4af37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Reem Kufi', sans-serif;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 40px;
+        }
+
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 0.7s infinite;
+            color: #d4af37;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        #start-screen {
+            background: #000;
+            transition: all 0.8s ease-in-out;
+        }
+
+        .sc-container {
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+    </style>
+</head>
+<body class="flex items-start justify-center py-12 px-6">
+
+    <div class="royal-bg"></div>
+
+    <!-- شاشة البداية -->
+    <div id="start-screen" class="fixed inset-0 z-50 flex items-center justify-center">
+        <div class="text-center space-y-8 p-6">
+            <div class="text-7xl mb-6">👑</div>
+            <h1 class="text-4xl md:text-6xl font-bold gold-gradient-text">أمي الغالية</h1>
+            <p class="text-gray-400 italic text-xl">ست الحبايب يا حبيبة</p>
+            
+            <button onclick="ignite()" class="px-16 py-6 bg-gradient-to-r from-yellow-700 via-yellow-400 to-yellow-700 rounded-full text-black font-black text-2xl hover:scale-110 transition-transform shadow-[0_0_40px_rgba(212,175,55,0.5)]">
+                افتحي المفاجأة ❤️
+            </button>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div id="main-content" class="max-w-3xl w-full hidden opacity-0 transition-all duration-1000 mt-4">
+        <div class="glass-panel p-8 md:p-16 text-center space-y-10 shadow-2xl">
+            
+            <header>
+                <h1 class="text-5xl md:text-7xl font-bold gold-gradient-text leading-tight">كل عام وأنتِ بخير</h1>
+            </header>
+
+            <!-- مشغل ساوند كلاود -->
+            <div class="sc-container shadow-lg">
+                <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/313337424&color=%23ff5500&auto_play=true&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe>
+            </div>
+
+            <!-- الرسالة المكتوبة -->
+            <div class="relative py-4">
+                <p id="typed-text" class="text-2xl md:text-3xl leading-[1.8] font-serif text-white italic typing-cursor" style="font-family: 'Amiri', serif;">
+                    <!-- النص سيظهر هنا -->
+                </p>
+            </div>
+
+            <!-- التوقيع العائلي -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 border-t border-white/10 text-right">
+                <div class="p-6 rounded-2xl bg-white/5 border border-white/5">
+                    <p class="text-yellow-500 font-bold mb-2">زوجكِ المخلص:</p>
+                    <p class="text-3xl font-bold text-white">هاني النجار</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-white/5 border border-white/5">
+                    <p class="text-yellow-500 font-bold mb-2">أبناؤكِ المحبون:</p>
+                    <p class="text-3xl font-bold text-white">مروان & زياد</p>
+                </div>
+            </div>
+
+            <footer class="pt-4 text-gray-500 text-xs italic">
+                بكل الحب، مروان هاني النجار
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        const textToType = "يا ست الحبايب يا حبيبة، يا أغلى من الروح والدم.. ربنا يبارك لنا في عمرك ويحفظك لنا تاجاً فوق رؤوسنا، ويبقيكِ لنا السكن والسكينة والوطن. كل عام وأنتِ منورة حياتنا يا أمي. نحبكِ جداً.";
+
+        function ignite() {
+            document.getElementById('start-screen').style.opacity = '0';
+            
+            setTimeout(() => {
+                document.getElementById('start-screen').style.display = 'none';
+                const main = document.getElementById('main-content');
+                main.classList.remove('hidden');
+                setTimeout(() => {
+                    main.classList.add('opacity-100');
+                    startTyping();
+                    confetti({
+                        particleCount: 150,
+                        spread: 70,
+                        origin: { y: 0.8 },
+                        colors: ['#d4af37', '#ffffff', '#ff0000']
+                    });
+                }, 100);
+            }, 800);
+        }
+
+        function startTyping() {
+            let i = 0;
+            const target = document.getElementById('typed-text');
+            target.innerHTML = "";
+            function type() {
+                if (i < textToType.length) {
+                    target.innerHTML += textToType.charAt(i);
+                    i++;
+                    setTimeout(type, 70);
+                } else {
+                    target.classList.remove('typing-cursor');
+                }
+            }
+            type();
+        }
+    </script>
+</body>
+</html>
+
+
